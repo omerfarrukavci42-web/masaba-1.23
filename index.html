@@ -1,0 +1,28 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Masabaşı</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Outfit:wght@600&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FAF9F4;--card:#fff;--low:#EFEEE9;--ink:#1B1C19;--line:#C1C9C0;--pine:#144227;--onpine:#fff;--clay:#8F4D22;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#121411;--card:#1B1C19;--low:#292A27;--ink:#E3E3DE;--line:#414942;--pine:#A1D2AD;--onpine:#07381E;--clay:#FFB68D}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/20px Inter,sans-serif}
+header,main{max-width:1280px;margin:auto;padding:16px}header{display:flex;gap:8px;justify-content:space-between;align-items:center}
+h1,h2,h3{font-family:Outfit,sans-serif;margin:0 0 12px}h1{font-size:30px;line-height:36px}header h1{margin:0;font-size:22px}
+button,input,select{font:inherit;color:inherit;border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:var(--card)}
+button{cursor:pointer;font-weight:600}button.p,button.on{background:var(--pine);color:var(--onpine);border-color:var(--pine)}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));margin-bottom:32px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card img{width:100%;height:170px;object-fit:cover;border-radius:8px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:8px 0}
+.room{display:grid;gap:24px}@media(min-width:900px){.room{grid-template-columns:2fr 1fr;align-items:start}}
+.scene{position:relative;border-radius:16px;overflow:hidden;background:#222}
+.scene img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.dock{position:absolute;right:12px;bottom:12px;background:#1B1C19dd;color:#fff;border-radius:12px;padding:8px 12px;display:flex;gap:10px;align-items:center}
+.dock button{background:#2D5A3D;color:#fff;border:0}
+.time{font:700 30px/36px 'Space Mono',monospace;font-variant-numeric:tabular-nums}
+@media(max-width:600px){.dock{position:static;border-radius:0;justify-content:center;flex-wrap:wrap}}
+.chat{height:240px;overflow:auto;overflow-wrap:anywhere}.muted{color:var(--clay)}
+img.portrait{object-position:50% 35%}
+@media(max-width:600px){.scene img{aspect-ratio:4/5}}
+</style></head><body><header><h1>Masabaşı</h1><span id="total"></span></header><main id="app"></main>
+<script type="module" src="app.js"></script></body></html>

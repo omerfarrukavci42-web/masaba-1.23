@@ -1,0 +1,7 @@
+{"rules":{"rooms":{".read":"auth != null","$r":{
+ "meta":{".write":"auth != null && !data.exists()"},
+ "timer":{".write":"auth != null && root.child('rooms').child($r).child('members').child(auth.uid).exists()"},
+ "members":{"$u":{".write":"auth != null && (auth.uid == $u || (!newData.exists() && data.child('active').val() < now - 18000000))"}},
+ "chat":{"$m":{".write":"auth != null && !data.exists() && root.child('rooms').child($r).child('members').child(auth.uid).exists()",
+  ".validate":"newData.child('text').isString() && newData.child('text').val().length <= 300"}}
+}}}}
