@@ -11,6 +11,7 @@ const get = k => localStorage.getItem(k), put = (k, v) => localStorage.setItem(k
 const studied = () => +get("sure-" + day()) || 0;
 
 let db, F, uid, offset = 0, room = null, scene = null, subs = [], members = {};
+let hata = "";
 let lastActive = Date.now(), lastTick = Date.now(), sent = 0;
 const now = () => Date.now() + offset;
 const fresh = (p = "25/5") => ({ p, phase: "work", end: 0, left: DUR[p][0] });
@@ -53,7 +54,7 @@ function lobby(msg = "") {
   <div class="row"><h3>${esc(s.name)}</h3><button class="p" data-solo="${esc(s.id)}">Odaya gir</button></div></div>`).join("")}</div>
   <h2>Arkadaş masaları</h2>${db ? `<div class="row" style="justify-content:start"><input id="kod" placeholder="Oda kodu"><button id="gir">Masaya katıl</button>
   <input id="yeni" placeholder="Masa adı" maxlength="40"><select id="manzara">${TABLES.map((t, i) => `<option value="${i}">${esc(t.name)}</option>`).join("")}</select><button class="p" id="kur">Yeni masa kur</button></div><div class="grid" id="rooms"></div>`
-  : `<p>Masalar için config.js içine Firebase bilgilerini ekle. Solo odalar şimdiden çalışır.</p>`}`;
+  : `<p>${hata ? "Firebase bağlantı hatası: " + esc(hata) : "config.js hâlâ boş (BURAYA yazıyor). Yeni dosyayı yükleyip Ctrl + F5 yap."}</p>`}`;
   ["ad", "hedef"].forEach(k => $("#" + k).oninput = e => put(k, e.target.value));
   if (!db) return;
   $("#gir").onclick = () => table($("#kod").value.trim().toUpperCase());
@@ -184,4 +185,4 @@ app.onclick = e => {
   if (d.solo) solo(d.solo);
   if (d.room) table(d.room);
 };
-connect().catch(e => { console.error(e); }).finally(() => lobby());
+connect().catch(e => { console.error(e); hata = e.code || e.message; }).finally(() => lobby());
